@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KisanGuidance</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+   <body>
+    <div class="app-container">
+        
+        <!-- ==================== -->
+        <!-- 1. LOGIN SCREEN VIEW -->
+        <!-- ==================== -->
+        <div id="loginView">
+            <header>
+                <h1>KisanGuidance 🌿</h1>
+                <p>Smart Harvest & Market Routing</p>
+            </header>
+            <main class="login-main">
+                <h2>Welcome Back, Kisan!</h2>
+                <div class="input-section">
+                    <label for="userId">Farmer ID / Phone Number:</label>
+                    <input type="text" id="userId" placeholder="Enter your ID">
+                    
+                    <label for="userPass">Password:</label>
+                    <input type="password" id="userPass" placeholder="Enter password">
+                    
+                    <button id="loginBtn">Secure Login</button>
+                </div>
+            </main>
+        </div>
+
+        <!-- ==================== -->
+        <!-- 2. DASHBOARD VIEW    -->
+        <!-- ==================== -->
+        <div id="dashboardView" class="hidden">
+            <header class="dashboard-header">
+                <!-- Hamburger Menu Button -->
+                <button id="menuToggleBtn" class="menu-btn">☰</button>
+                <h1>KisanGuidance 🌿</h1>
+                <div style="width: 30px;"></div> <!-- Spacer for centering -->
+            </header>
+
+            <!-- Dropdown Menu (Hidden by default) -->
+            <nav id="dropdownMenu" class="dropdown-menu hidden">
+                <ul>
+                    <li><strong>ID:</strong> <span id="displayUserId">Farmer123</span></li>
+                    <hr>
+                    <li><a href="#">❓ Help Centre</a></li>
+                    <li><a href="#">📞 Contact Support</a></li>
+                    <li><a href="#" id="logoutBtn" style="color: red;">🚪 Logout</a></li>
+                </ul>
+            </nav>
+
+            <main>
+                <!-- YOUR EXISTING DASHBOARD CODE STARTS HERE -->
+                <div class="input-section">
+                    <label for="cropSelect">Select Crop:</label>
+                    <select id="cropSelect">
+                        <option value="tomatoes">Tomatoes</option>
+                        <option value="onions">Onions</option>
+                        <option value="potatoes">Potatoes</option>
+                        <!-- New Crops Added Below -->
+                        <option value="wheat">Wheat</option>
+                        <option value="paddy">Rice (Paddy)</option>
+                        <option value="cotton">Cotton</option>
+                        <option value="soybean">Soybean</option>
+                        <option value="sugarcane">Sugarcane</option>
+                    </select>
+
+                   <label for="regionSelect">Select Region:</label>
+                    <select id="regionSelect">
+                        <option value="maharashtra">Maharashtra (Nagpur)</option>
+                        <option value="punjab">Punjab (Ludhiana)</option>
+                        <option value="karnataka">Karnataka (Bangalore)</option>
+                        <!-- New Regions Added Below -->
+                        <option value="uttar_pradesh">Uttar Pradesh (Kanpur)</option>
+                        <option value="madhya_pradesh">Madhya Pradesh (Indore)</option>
+                        <option value="gujarat">Gujarat (Ahmedabad)</option>
+                        <option value="west_bengal">West Bengal (Kolkata)</option>
+                        <option value="telangana">Telangana (Hyderabad)</option>
+                    </select>
+                    <button id="getAdviceBtn">Get AI Guidance</button>
+                </div>
+
+                <div id="loadingSpinner" class="hidden">
+                    <div class="spinner"></div>
+                    <p>Querying Market Database...</p>
+                </div>
+
+                <div id="resultCard" class="result-card hidden">
+                    <h2 id="statusIcon">🟢</h2>
+                    <h3 id="recommendationText">Loading...</h3>
+                    
+                    <div class="market-data">
+                        <h4>Current Mandi Prices</h4>
+                        <table id="priceTable">
+                            <tr><th>Market</th><th>Price (per Qtl)</th><th>Trend</th></tr>
+                            <tr><td id="mandiName">--</td><td id="mandiPrice">--</td><td id="mandiTrend">--</td></tr>
+                        </table>
+                    </div>
+
+                    <div class="reasoning">
+                        <strong>Why?</strong>
+                        <ul id="reasonList"></ul>
+                    </div>
+                </div>
+                <!-- YOUR EXISTING DASHBOARD CODE ENDS HERE -->
+            </main>
+        </div>
+        
+    </div>
+    <script src="app.js"></script>
+</body>
+</body>
+</html>
